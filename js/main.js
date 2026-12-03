@@ -168,5 +168,19 @@
     initHeaderScroll();
     initCardSpotlights();
     initScrollReveal();
+    initButtonArrows();
   });
+
+  // 7. MOTION DESIGN : ANIMATION HORIZONTALE DES FLÈCHES DE BOUTONS
+  function initButtonArrows() {
+    document.querySelectorAll('.btn').forEach((btn) => {
+      const targets = btn.querySelectorAll('.lang-fr, .lang-en');
+      const nodes = targets.length > 0 ? Array.from(targets) : [btn];
+      nodes.forEach((el) => {
+        if (el.innerHTML.includes('→') && !el.querySelector('.btn-arrow')) {
+          el.innerHTML = el.innerHTML.replace(/→/g, '<span class="btn-arrow">→</span>');
+        }
+      });
+    });
+  }
 })();

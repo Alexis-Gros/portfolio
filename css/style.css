@@ -186,6 +186,7 @@ header.site-header.scrolled {
 }
 
 .nav-menu a {
+  position: relative;
   display: inline-block;
   padding: 0.45rem 0.8rem;
   font-size: 0.9rem;
@@ -195,15 +196,33 @@ header.site-header.scrolled {
   transition: var(--transition);
 }
 
+.nav-menu a::after {
+  content: '';
+  position: absolute;
+  left: 0.65rem;
+  right: 0.65rem;
+  bottom: 0.15rem;
+  height: 2px;
+  background: var(--blue-accent);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 .nav-menu a:hover {
   color: var(--text-white);
   background: rgba(255, 255, 255, 0.05);
 }
 
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+  transform: scaleX(1);
+}
+
 .nav-menu a.active {
   color: var(--text-white);
   background: rgba(255, 255, 255, 0.08);
-  border-bottom: 2px solid var(--blue-accent);
   font-weight: 600;
 }
 
@@ -487,6 +506,15 @@ main.site-main {
 
 .btn:active {
   transform: scale(0.97) !important;
+}
+
+.btn-arrow {
+  display: inline-block;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn:hover .btn-arrow {
+  transform: translateX(4px);
 }
 
 .btn-primary {
